@@ -1,0 +1,30 @@
+{
+    // Stylelint を .css / .scss ファイルで有効にする
+    "stylelint.validate": ["css", "scss"],
+
+    // VSCode 標準の CSS/SCSS バリデーションを無効化（Stylelintに一本化）
+    "scss.validate": false,
+    "css.validate": false,
+
+    // 保存時に Stylelint の自動修正を有効にする（fix）
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "explicit",
+        "source.fixAll.stylelint": "explicit"
+    },
+
+    // Prettier で整形（必要な場合のみ）
+    "[javascript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[json]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[scss]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+
+    // ペースト時に Prettier で整形
+    "editor.formatOnPaste": true,
+    // タイプ時に Prettier で整形
+    "editor.formatOnType": true
+}

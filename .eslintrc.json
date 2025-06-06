@@ -1,0 +1,25 @@
+{
+    "env": {
+        "browser": true,
+        "es2017": true
+    },
+    "extends": [
+        "eslint:recommended",
+        "airbnb-base"
+    ],
+    "overrides": [],
+    "parserOptions": {
+        "sourceType": "module",
+        "requireConfigFile": false
+    },
+    "globals": {
+        "jQuery": "readonly",
+        "$": "readonly"
+    },
+    "rules": {
+        "no-console": "off",
+        "import/no-unresolved": "off",
+        "import/no-extraneous-dependencies": "off",
+        "indent": "off"
+    }
+}
