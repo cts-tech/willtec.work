@@ -22,11 +22,6 @@ wp core install \
 --admin_email="${ADMIN_EMAIL}" \
 --allow-root
 
-#WordPressアップデート
-wp core update --allow-root
-wp plugin update --all --allow-root
-wp core language update --allow-root
-
 # `siteurl` を `/cms` に変更
 wp option update siteurl "${SITE_URL}/webapp" --allow-root
 
