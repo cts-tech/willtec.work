@@ -1,0 +1,6 @@
+<svg id="icon_window" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <path id="パス_1" data-name="パス 1" d="M0,0H16V16H0Z" fill="none"/>
+  <path id="パス_2" data-name="パス 2" d="M7.192,7H5.436A1.436,1.436,0,0,0,4,8.436V14.9a1.436,1.436,0,0,0,1.436,1.436H11.9A1.436,1.436,0,0,0,13.333,14.9V13.141" transform="translate(-0.333 -3.333)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  <line id="線_5" data-name="線 5" y1="4.667" x2="4.667" transform="translate(8 4)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  <path id="パス_3" data-name="パス 3" d="M15,4h3.333V7.333" transform="translate(-5.333 -0.333)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+</svg>

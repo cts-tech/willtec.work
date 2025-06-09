@@ -1,0 +1,10 @@
+<svg id="icon_line-dots" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <path id="icon_6" d="M0,0H16V16H0Z" fill="none"/>
+  <g id="icon_7" transform="translate(2.34 13.655) rotate(-45)">
+    <path id="icon_5" d="M0,.6A.6.6,0,0,1-.6,0V0A.6.6,0,0,1,0-.6.6.6,0,0,1,.6,0V0A.6.6,0,0,1,0,.6Z" fill="#222"/>
+    <path id="icon_4" d="M0,.6A.6.6,0,0,1-.6,0V0A.6.6,0,0,1,0-.6.6.6,0,0,1,.6,0V0A.6.6,0,0,1,0,.6Z" transform="translate(4)" fill="#222"/>
+    <path id="icon_3" d="M0,.6A.6.6,0,0,1-.6,0V0A.6.6,0,0,1,0-.6.6.6,0,0,1,.6,0V0A.6.6,0,0,1,0,.6Z" transform="translate(8)" fill="#222"/>
+    <path id="icon_2" d="M0,.6A.6.6,0,0,1-.6,0V0A.6.6,0,0,1,0-.6.6.6,0,0,1,.6,0V0A.6.6,0,0,1,0,.6Z" transform="translate(12)" fill="#222"/>
+    <path id="icon_1" d="M0,.6A.6.6,0,0,1-.6,0V0A.6.6,0,0,1,0-.6.6.6,0,0,1,.6,0V0A.6.6,0,0,1,0,.6Z" transform="translate(16)" fill="#222"/>
+  </g>
+</svg>

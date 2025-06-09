@@ -1,0 +1,6 @@
+<svg id="icon_home" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <path id="icon_4" d="M0,0H16V16H0Z" fill="none"/>
+  <path id="icon_3" d="M4.333,9H3L9,3l6,6H13.667" transform="translate(-1 -1)" fill="none" stroke="#222" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"/>
+  <path id="icon_2" d="M5,12v4.667A1.333,1.333,0,0,0,6.333,18H13a1.333,1.333,0,0,0,1.333-1.333V12" transform="translate(-1.667 -4)" fill="none" stroke="#222" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"/>
+  <path id="icon_1" d="M9,18.333v-4A1.333,1.333,0,0,1,10.333,13h1.333A1.333,1.333,0,0,1,13,14.333v4" transform="translate(-3 -4.333)" fill="none" stroke="#222" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"/>
+</svg>

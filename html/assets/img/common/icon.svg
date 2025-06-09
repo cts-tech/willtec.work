@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="180" height="180" viewBox="0 0 180 180">
+  <defs>
+    <clipPath id="clip-icon">
+      <rect width="180" height="180"/>
+    </clipPath>
+  </defs>
+  <g id="icon" clip-path="url(#clip-icon)">
+    <rect width="180" height="180" fill="#fff"/>
+    <rect id="bg" width="180" height="180" fill="#fff"/>
+    <path id="logo" d="M704.405,509.7,677.151,618.21H652.167l-17.842-71.788L617.107,618.21H592.323L564.405,509.7h25.943l14.96,66.222c.054.316.344,1.485.87,3.5q.32,1.118.879,3.337L624.828,509.7h23.45l18.243,73.056q.555-2.067,1.588-6.833L683.5,509.7Z" transform="translate(-544.405 -473.697)" fill="#00428a"/>
+  </g>
+</svg>
