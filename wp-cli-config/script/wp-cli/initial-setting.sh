@@ -2,8 +2,8 @@
 
 SITE_URL='http://localhost:8058' #サイトURL
 SITE_TITLE='ウイルタス' #サイトタイトル
-ADMIN_USER='' #WP管理者ユーザー名
-ADMIN_PASSWORD='' #WP管理者パスワード
+ADMIN_USER='cho-tensha' #WP管理者ユーザー名
+ADMIN_PASSWORD='chotensha123' #WP管理者パスワード
 ADMIN_EMAIL='tech@cho-tensha.jp' #WP管理者 メールアドレス
 THEME_SLUG='ys-framework' #WPテーマslug
 THEME_NAME='屋根修理フレームワーク' #テーマ名（日本語可）
