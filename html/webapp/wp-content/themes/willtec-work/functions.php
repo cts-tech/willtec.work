@@ -497,7 +497,7 @@ add_action('template_redirect', function () {
 
     $current_uri = $_SERVER['REQUEST_URI'];
 
-    if (preg_match('#^/(jobs/(jobs|apply))/([^/?]+)#i', $current_uri, $matches)) {
+    if (preg_match('#^/(jobs/jobs/([^/?]+)#i', $current_uri, $matches)) {
         $prefix     = $matches[1];
         $slug       = $matches[3];
         $fixed_slug = ucfirst($slug);
@@ -509,5 +509,25 @@ add_action('template_redirect', function () {
             wp_redirect($redirect_url, 301);
             exit;
         }
+    }
+});
+
+// MW WP Form に line_user_id の値を登録(セッション管理)
+add_action('init', function () {
+    if (session_status() === PHP_SESSION_NONE) {
+
+        $session_lifetime = 259200; //3日間の有効期間(秒)
+        session_set_cookie_params([
+            'lifetime' => $session_lifetime, 
+            'path' => '/',
+            'secure' => false,
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
+        ini_set('session.gc_maxlifetime', $session_lifetime);
+        session_start();
+    }
+    if (isset($_GET['userinfo_sender_id'])) {
+        $_SESSION['line_user_param'] = $_GET['userinfo_sender_id'];
     }
 });
