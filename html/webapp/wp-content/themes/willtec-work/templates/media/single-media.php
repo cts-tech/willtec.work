@@ -16,9 +16,6 @@ $media_category_term = get_term_by('name', $media->category(), 'tax_media_catego
 $search_params = explode('/', get_query_var('search_params'));
 $search_area = explode(',', get_query_var('area'));
 $search_occupation = explode(',', get_query_var('occupation'));
-$search_income = explode(',', get_query_var('income'));
-$search_special = explode(',', get_query_var('kodawari'));
-$search_fw_search = get_query_var('fw_search');
 
 $search_area_terms = get_terms(
     array(
@@ -32,20 +29,6 @@ $search_occupation_terms = get_terms(
         'taxonomy' => 'tax_job_occupation',
         'hide_empty' => false,
         'slug' => array_merge($search_params, $search_occupation),
-    ),
-);
-$search_income_terms = get_terms(
-    array(
-        'taxonomy' => 'tax_job_income',
-        'hide_empty' => false,
-        'slug' => array_merge($search_params, $search_income),
-    ),
-);
-$search_special_terms = get_terms(
-    array(
-        'taxonomy' => 'tax_job_special',
-        'hide_empty' => false,
-        'slug' => array_merge($search_params, $search_special),
     ),
 );
 ?>
@@ -126,15 +109,12 @@ get_template_part(
                 <?php wp_reset_query(); ?>
 
                 <?php get_template_part(
-                    'templates/_include/_side-job-search',
+                    'templates/_include/_side-job-search-column',
                     null,
                     array(
                         'category' => '',
                         'occupation_slugs' => array_column($search_occupation_terms, 'slug'),
                         'area_slugs' => array_column($search_area_terms, 'slug'),
-                        'income_slugs' => array_column($search_income_terms, 'slug'),
-                        'special_slugs' => array_column($search_special_terms, 'slug'),
-                        'fw_search' => $search_fw_search,
                     ),
                 ); ?>
             </div><!-- /.l-content-column__side -->
