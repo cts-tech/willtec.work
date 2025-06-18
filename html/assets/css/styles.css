@@ -1575,6 +1575,14 @@ body.is-non-scroll {
   }
 }
 
+.l-content-column.-right-side-bottom .l-content-column__side .p-side-area {
+    margin-bottom: 40px;
+}
+
+.l-content-column.-right-side-bottom .l-content-column__side > *:last-child {
+  margin-bottom: 0;
+}
+
 .slick-slider {
   position: relative;
   display: block;

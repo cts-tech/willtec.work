@@ -307,7 +307,10 @@
 
       //サイドバーからのモーダルオープン
       if (document.querySelector('.p-side-area') != null) {
-        document.querySelector('.p-side-area').classList.add('in-modal');
+        const sideAreas = document.querySelectorAll('.p-side-area');
+          sideAreas.forEach(area => {
+          area.classList.add('in-modal');
+        });
       }
     }
 
@@ -378,7 +381,10 @@
 
       //サイドバーからのモーダルクローズ
       if (document.querySelector('.p-side-area') != null) {
-        document.querySelector('.p-side-area').classList.remove('in-modal');
+        const sideAreas = document.querySelectorAll('.p-side-area');
+          sideAreas.forEach(area => {
+          area.classList.remove('in-modal');
+        });
       }
     }
 
@@ -669,7 +675,11 @@
          * フッターが画面内にあるかどうか
          * @type {boolean}
          */
-        const footerIsInView = 0 < footerBounding.bottom && footerBounding.top < window.innerHeight + footerTopMargin;
+        let extraMargin = 0;
+        if (side.previousElementSibling) {
+          extraMargin = side.previousElementSibling.offsetHeight;
+        }
+        const footerIsInView = 0 < footerBounding.bottom && footerBounding.top < window.innerHeight + footerTopMargin + extraMargin;
 
         if (footerIsInView) {
           side.classList.add('is-fixed');
@@ -680,7 +690,7 @@
            */
           const footerFixedTop = window.innerHeight - footerBounding.top;
 
-          side.style.bottom = `${footerFixedTop + footerTopMargin}px`;
+          side.style.bottom = `${footerFixedTop + footerTopMargin + extraMargin}px`;
 
           return;
         }
