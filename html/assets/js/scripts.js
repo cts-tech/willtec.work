@@ -1336,3 +1336,31 @@
 
   });
 }(jQuery));
+
+$(function() {
+    var $fixedBtns = $('.js_fixedBtns');
+    var $footer = $('.l-footer__bottoms2');
+    var isHidden = false;
+
+    function toggleFixedBtns() {
+      if ($footer.length === 0) return;
+
+      var windowBottom = $(window).scrollTop() + $(window).height();
+      var footerTop = $footer.offset().top;
+
+      if (windowBottom >= footerTop) {
+        if (!isHidden) {
+          $fixedBtns.stop(true, true).fadeOut(200);
+          isHidden = true;
+        }
+      } else {
+        if (isHidden) {
+          $fixedBtns.stop(true, true).fadeIn(200);
+          isHidden = false;
+        }
+      }
+    }
+
+    $(window).on('scroll resize', toggleFixedBtns);
+    toggleFixedBtns(); // 初回実行
+});

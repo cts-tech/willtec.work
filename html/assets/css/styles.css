@@ -1017,7 +1017,7 @@ body.is-non-scroll {
 }
 @media screen and (max-width: 520px) {
   .l-footer-pagetop.is-scroll {
-    bottom: 48px;
+    bottom: 58px;
   }
 }
 .l-footer-pagetop:hover {
@@ -12227,4 +12227,76 @@ small {
     padding-left: 0;
     padding-right: 0;
   }
+}
+
+/* 
+～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～
+ウイルテックコラム-SP版固定フッター型CTA
+～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～
+*/
+.un_fixedBtns {
+    display: none;
+}
+
+@media screen and (max-width: 1100px) {
+    .un_fixedBtns {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        z-index: 10;
+    }
+    
+    .un_fixedBtns .un_fixedBtns_btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 50%;
+        padding: 5px;
+    }
+
+    .un_fixedBtns .un_fixedBtns_btn.un_fixedBtns_btn__min {
+        padding: 15px 0;
+    }
+    
+    .un_fixedBtns .un_fixedBtns_btn.un_fixedBtns_btn__mail {
+        background-color: #5F860B;
+    }
+    
+    .un_fixedBtns .un_fixedBtns_btn.un_fixedBtns_btn__search {
+        background-color: #00428A;
+    }
+    
+    .un_fixedBtns .un_fixedBtns_txt {
+        position: relative;
+        display: inline-block;
+        padding-left: 26px;
+        color: #fff;
+        font-size: 1.2rem;
+        text-align: center;
+        position: relative;
+    }
+    
+    .un_fixedBtns .un_fixedBtns_txt::before {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        transform: translate(0, -50%);
+        content: "";
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        background-size: 20px 20px;
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+    
+    .un_fixedBtns .un_fixedBtns_btn.un_fixedBtns_btn__mail .un_fixedBtns_txt:before {
+        background-image: url("/assets/img/common/icon_mail_white.svg");
+    }
+    
+    .un_fixedBtns .un_fixedBtns_btn.un_fixedBtns_btn__search .un_fixedBtns_txt:before {
+        background-image: url("/assets/img/common/icon_search_white.svg");
+    }
 }
