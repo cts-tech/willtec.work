@@ -3630,6 +3630,13 @@ a.c-media-box:hover {
   box-shadow: 0 0 32px rgba(0, 0, 0, 0.3);
 }
 
+.c-media-box__card-link {
+    transition: .25s;
+}
+.c-media-box__card-link:hover {
+    opacity: .7;
+}
+
 .c-thumb-box {
   display: flex;
   align-items: center;

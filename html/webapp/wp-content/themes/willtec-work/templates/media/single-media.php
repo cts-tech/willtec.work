@@ -144,6 +144,58 @@ get_template_part(
                     <a href="/jobs/referral" class="c-basic-btn -arrow-r -w480">エントリー</a>
                 </div>
 
+                <?php 
+                // 現在の記事に紐づく tax_media_occupation タクソノミーのタームを取得
+                $occupation_terms = get_the_terms($post->ID, 'tax_media_occupation');
+
+                // tax_job_occupationのスラッグ配列を作成
+                $occupation_slugs = array();
+                if ($occupation_terms && !is_wp_error($occupation_terms)) {
+                    foreach ($occupation_terms as $term) {
+                        $occupation_slugs[] = $term->slug;
+                    }
+                }
+
+                // cpt_job投稿タイプからtax_job_occupationタクソノミーのスラッグで絞り込み、最大10件取得
+                $job_posts = array();
+                ?>
+                <?php if (!empty($occupation_slugs)) :?>
+                    <?php 
+                    $job_query = new WP_Query(array(
+                        'post_type' => 'cpt_job',
+                        'posts_per_page' => 10,
+                        'tax_query' => array(
+                            array(
+                                'taxonomy' => 'tax_job_occupation',
+                                'field'    => 'slug',
+                                'terms'    => $occupation_slugs,
+                            ),
+                        ),
+                    ));
+                    ?>
+                    <?php if ($job_query->have_posts()) : ?>
+                        <?php $job_posts = $job_query->posts; ?>
+                        <section class="c-section-box">
+                            <h2 class="c-heading-level3 -center">関連求人一覧</h2>
+                            <div class="c-section-box__content">
+                                <div class="p-three-slider js-three-slider">
+                                    <?php foreach ($job_posts as $post): ?>
+                                        <div class="p-three-slider__slide">
+                                            <?php get_template_part(
+                                                'templates/_include/_parts/_media-box7',
+                                                null,
+                                                array(
+                                                    'post' => $post,
+                                                ),
+                                            ); ?>
+                                        </div>
+                                    <?php endforeach; ?>
+                                </div>
+                            </div>
+                        </section>
+                    <?php endif; ?>
+                <?php endif; ?>
+                <?php wp_reset_postdata(); ?>
             </div><!-- /.l-content-column__main -->
 
             <div class="l-content-column__bottom">
