@@ -1337,12 +1337,19 @@
   });
 }(jQuery));
 
-$(function() {
+$(function () {
+    const deviceLS = window.matchMedia('(max-width: 1100px)');
+    
     var $fixedBtns = $('.js_fixedBtns');
     var $footer = $('.l-footer__bottoms2');
     var isHidden = false;
 
     function toggleFixedBtns() {
+      // deviceLS以上（=1100pxより広い場合）は何もしない
+      if (!deviceLS.matches) {
+        return;
+      }
+        
       if ($footer.length === 0) return;
 
       var windowBottom = $(window).scrollTop() + $(window).height();
