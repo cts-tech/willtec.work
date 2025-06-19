@@ -34,6 +34,7 @@ $search_occupation_terms = get_terms(
 ?>
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <?php
     get_template_part(
@@ -43,7 +44,7 @@ $search_occupation_terms = get_terms(
     );
     ?>
     <?php echo
-        '<script type="application/ld+json">' .
+    '<script type="application/ld+json">' .
         json_encode(
             array(
                 '@context' => 'https://schema.org',
@@ -62,7 +63,7 @@ $search_occupation_terms = get_terms(
                         'item' => home_url() . '/media/',
                     ),
                     array(
-                            '@type' => 'ListItem',
+                        '@type' => 'ListItem',
                         'position' => 3,
                         'name' => $media->title(),
                     )
@@ -72,230 +73,233 @@ $search_occupation_terms = get_terms(
         '</script>';
     ?>
 </head>
+
 <body>
-<?php if ( function_exists( 'gtm4wp_the_gtm_tag' ) ) { gtm4wp_the_gtm_tag(); } ?>
-<?php
-get_template_part(
-    'templates/_include/_header',
-);
-?>
-
-<main>
-
-    <section class="l-content-wrap">
-
-
-        <?php if(in_array($media_category_term->slug, ['howto', 'worker', 'talk'])): ?>
-            <div class="c-page-header <?php echo sprintf('-media-%s', $media_category_term->slug); ?>">
-                <div class="c-page-header__heading"><?php echo $media_category_term->name; ?></div>
-            </div>
-        <?php else: ?>
-            <div class="c-page-header -media-other">
-                <div class="c-page-header__heading"><?php echo $media_category_term->name; ?></div>
-            </div>
-        <?php endif; ?>
-
-        <div class="c-topic-path">
-            <ul class="c-topic-path__list">
-                <li class="c-topic-path__home"><a href="/">トップ</a></li>
-                <li><a href="/media/">ウイルテックコラム</a></li>
-                <li><?php echo $media->title(); ?></li>
-            </ul>
-        </div>
-
-        <div class="l-content-column -right-side-bottom">
-            <div class="l-content-column__side">
-                <?php get_template_part('templates/_include/_side-column'); ?>
-                <?php wp_reset_query(); ?>
-
-                <?php get_template_part(
-                    'templates/_include/_side-job-search-column',
-                    null,
-                    array(
-                        'category' => '',
-                        'occupation_slugs' => array_column($search_occupation_terms, 'slug'),
-                        'area_slugs' => array_column($search_area_terms, 'slug'),
-                    ),
-                ); ?>
-            </div><!-- /.l-content-column__side -->
-
-            <div class="l-content-column__main">
-                <div class="p-article-head">
-                    <span class="c-category-tag -large"><?php echo $media->category(); ?></span>
-                    <div class="c-gray-text"><?php echo $media->modified(); ?></div>
-                </div>
-
-                <h1 class="c-heading-blue -big"><?php echo $media->title(); ?></h1>
-
-                <div class="c-image-box">
-                    <img src="<?php echo $media->thumbnail_url(); ?>" alt="<?php echo $media->thumbnail_alt(); ?>">
-                </div>
-
-                <div class="c-lead-text -left">
-                    <p><?php echo $media->excerpt(); ?></p>
-                </div>
-
-                <div class="c-free-area">
-                    <?php echo $media->content(); ?>
-                </div>
-
-                <div class="c-btn-wrap -vertical -large-top-margin">
-                    <a href="/jobs/search" class="c-basic-btn -job-search -w480">お仕事を探す</a>
-                    <a href="/jobs/referral" class="c-basic-btn -arrow-r -w480">エントリー</a>
-                </div>
-
-                <?php 
-                // 現在の記事に紐づく tax_media_occupation タクソノミーのタームを取得
-                $occupation_terms = get_the_terms($post->ID, 'tax_media_occupation');
-
-                // tax_job_occupationのスラッグ配列を作成
-                $occupation_slugs = array();
-                if ($occupation_terms && !is_wp_error($occupation_terms)) {
-                    foreach ($occupation_terms as $term) {
-                        $occupation_slugs[] = $term->slug;
-                    }
-                }
-
-                // cpt_job投稿タイプからtax_job_occupationタクソノミーのスラッグで絞り込み、最大10件取得
-                $job_posts = array();
-                ?>
-                <?php if (!empty($occupation_slugs)) :?>
-                    <?php 
-                    $job_query = new WP_Query(array(
-                        'post_type' => 'cpt_job',
-                        'posts_per_page' => 10,
-                        'tax_query' => array(
-                            array(
-                                'taxonomy' => 'tax_job_occupation',
-                                'field'    => 'slug',
-                                'terms'    => $occupation_slugs,
-                            ),
-                        ),
-                    ));
-                    ?>
-                    <?php if ($job_query->have_posts()) : ?>
-                        <?php $job_posts = $job_query->posts; ?>
-                        <section class="c-section-box">
-                            <h2 class="c-heading-level3 -center">関連求人一覧</h2>
-                            <div class="c-section-box__content">
-                                <div class="p-three-slider js-three-slider">
-                                    <?php foreach ($job_posts as $post): ?>
-                                        <div class="p-three-slider__slide">
-                                            <?php get_template_part(
-                                                'templates/_include/_parts/_media-box7',
-                                                null,
-                                                array(
-                                                    'post' => $post,
-                                                ),
-                                            ); ?>
-                                        </div>
-                                    <?php endforeach; ?>
-                                </div>
-                            </div>
-                        </section>
-                    <?php endif; ?>
-                <?php endif; ?>
-                <?php wp_reset_postdata(); ?>
-            </div><!-- /.l-content-column__main -->
-
-            <div class="l-content-column__bottom">
-
-                <nav class="p-article-navigation-wrap">
-                    <div class="p-article-navigation">
-                        <div class="p-article-navigation__article -prev">
-                            <?php $media_previous_post = get_previous_post(true, null, 'tax_media_category'); ?>
-                            <?php if ($media_previous_post): ?>
-                                <?php $media_previous = new Media($media_previous_post); ?>
-                                <a href="<?php echo $media_previous->url(); ?>"
-                                   target="<?php echo $media_previous->is_target_blank() ? '_blank' : '_self'; ?>"
-                                >
-                                    <span>前の記事</span>
-                                    <strong><?php echo $media_previous->title(); ?></strong>
-                                </a>
-                            <?php endif; ?>
-                        </div>
-                        <div class="p-article-navigation__list">
-                            <a href="<?php echo '/media/category/'.$media_category_term->slug; ?>">カテゴリ一覧</a>
-                        </div>
-                        <div class="p-article-navigation__article -next">
-                            <?php $media_next_post = get_next_post(true, null, 'tax_media_category', ); ?>
-                            <?php if ($media_next_post): ?>
-                                <?php $media_next = new Media($media_next_post); ?>
-                                <a href="<?php echo $media_next->url(); ?>"
-                                   target="<?php echo $media_next->is_target_blank() ? '_blank' : '_self'; ?>"
-                                >
-                                    <span>次の記事</span>
-                                    <strong><?php echo $media_next->title(); ?></strong>
-                                </a>
-                            <?php endif; ?>
-                        </div>
-                    </div>
-                </nav>
-
-            </div><!-- /.l-content-column__bottom -->
-
-        </div><!-- /.l-content-column -->
-
-        <?php
-        get_template_part(
-            'templates/_include/_parts/_bottom-navigation-media',
-            null,
-            array(
-                'category' => 'media',
-                'navBottom' => 'true'
-            ))
-        ?>
-    </section>
+    <?php if (function_exists('gtm4wp_the_gtm_tag')) {
+        gtm4wp_the_gtm_tag();
+    } ?>
     <?php
-    // slugごとのURLマッピング
-    $slug_url_map = array(
-        'software'   => 'https://willtec.work/jobs/search/result/software02/?occupation=software08%2Csoftware03%2Csoftware04%2Csoftware01%2Csoftware06%2Csoftware05',
-        'office'   => 'https://willtec.work/jobs/search/result/office09/?occupation=office07%2Coffice05%2Coffice08%2Coffice03%2Coffice10%2Coffice06',
-        'development'    => 'https://willtec.work/jobs/search/result/development03/?occupation=development08%2Cdevelopment01%2Cdevelopment04%2Cdevelopment02%2Cdevelopment18%2Cdevelopment12%2Cdevelopment11%2Cdevelopment05%2Cdevelopment07%2Cdevelopment09%2Cdevelopment13%2Cdevelopment10%2Cdevelopment15%2Cdevelopment17',
-        'manufacturing'     => 'https://willtec.work/jobs/search/result/manufacturing01/?occupation=manufacturing02%2Cmanufacturing11%2Cmanufacturing03%2Cmanufacturing08%2Cmanufacturing04%2Cmanufacturing09%2Cmanufacturing20%2Cmanufacturing13%2Cmanufacturing18%2Cmanufacturing06%2Cmanufacturing05%2Cmanufacturing12%2Cmanufacturing07%2Cmanufacturing19%2Cmanufacturing10%2Cmanufacturing21',
-        'equipment' => 'https://willtec.work/jobs/search/result/equipment07/?occupation=equipment09%2Cequipment05%2Cequipment08%2Cequipment11',
+    get_template_part(
+        'templates/_include/_header',
     );
+    ?>
 
-    // デフォルトURL
-    $default_url = home_url('jobs/search');
-    
-    // 最初にマッチしたslugのURLと名前を使う
-    $occupation_url = $default_url;
-    $occupation_name = '';
-    if ($occupation_terms && !is_wp_error($occupation_terms)) {
-        // タームIDで昇順ソート
-        usort($occupation_terms, function ($a, $b) {
-            return $a->term_id - $b->term_id;
-        });
-        foreach ($occupation_terms as $term) {
-            if (isset($slug_url_map[$term->slug])) {
-                $occupation_url = $slug_url_map[$term->slug];
-                $occupation_name = $term->name;
-                break;
+    <main>
+
+        <section class="l-content-wrap">
+
+
+            <?php if (in_array($media_category_term->slug, ['howto', 'worker', 'talk'])): ?>
+                <div class="c-page-header <?php echo sprintf('-media-%s', $media_category_term->slug); ?>">
+                    <div class="c-page-header__heading"><?php echo $media_category_term->name; ?></div>
+                </div>
+            <?php else: ?>
+                <div class="c-page-header -media-other">
+                    <div class="c-page-header__heading"><?php echo $media_category_term->name; ?></div>
+                </div>
+            <?php endif; ?>
+
+            <div class="c-topic-path">
+                <ul class="c-topic-path__list">
+                    <li class="c-topic-path__home"><a href="/">トップ</a></li>
+                    <li><a href="/media/">ウイルテックコラム</a></li>
+                    <li><?php echo $media->title(); ?></li>
+                </ul>
+            </div>
+
+            <div class="l-content-column -right-side-bottom">
+                <div class="l-content-column__side">
+                    <?php get_template_part('templates/_include/_side-column'); ?>
+                    <?php wp_reset_query(); ?>
+
+                    <?php get_template_part(
+                        'templates/_include/_side-job-search-column',
+                        null,
+                        array(
+                            'category' => '',
+                            'occupation_slugs' => array_column($search_occupation_terms, 'slug'),
+                            'area_slugs' => array_column($search_area_terms, 'slug'),
+                        ),
+                    ); ?>
+                </div><!-- /.l-content-column__side -->
+
+                <div class="l-content-column__main">
+                    <div class="p-article-head">
+                        <span class="c-category-tag -large"><?php echo $media->category(); ?></span>
+                        <div class="c-gray-text"><?php echo $media->modified(); ?></div>
+                    </div>
+
+                    <h1 class="c-heading-blue -big"><?php echo $media->title(); ?></h1>
+
+                    <div class="c-image-box">
+                        <img src="<?php echo $media->thumbnail_url(); ?>" alt="<?php echo $media->thumbnail_alt(); ?>">
+                    </div>
+
+                    <div class="c-lead-text -left">
+                        <p><?php echo $media->excerpt(); ?></p>
+                    </div>
+
+                    <div class="c-free-area">
+                        <?php echo $media->content(); ?>
+                    </div>
+
+                    <div class="c-btn-wrap -vertical -large-top-margin">
+                        <a href="/jobs/search" class="c-basic-btn -job-search -w480">お仕事を探す</a>
+                        <a href="/jobs/referral" class="c-basic-btn -arrow-r -w480">エントリー</a>
+                    </div>
+
+                    <?php
+                    // 現在の記事に紐づく tax_media_occupation タクソノミーのタームを取得
+                    $occupation_terms = get_the_terms($post->ID, 'tax_media_occupation');
+
+                    // tax_job_occupationのスラッグ配列を作成
+                    $occupation_slugs = array();
+                    if ($occupation_terms && !is_wp_error($occupation_terms)) {
+                        foreach ($occupation_terms as $term) {
+                            $occupation_slugs[] = $term->slug;
+                        }
+                    }
+
+                    // cpt_job投稿タイプからtax_job_occupationタクソノミーのスラッグで絞り込み、最大10件取得
+                    $job_posts = array();
+                    ?>
+                    <?php if (!empty($occupation_slugs)) : ?>
+                        <?php
+                        $job_query = new WP_Query(array(
+                            'post_type' => 'cpt_job',
+                            'posts_per_page' => 10,
+                            'tax_query' => array(
+                                array(
+                                    'taxonomy' => 'tax_job_occupation',
+                                    'field'    => 'slug',
+                                    'terms'    => $occupation_slugs,
+                                ),
+                            ),
+                        ));
+                        ?>
+                        <?php if ($job_query->have_posts()) : ?>
+                            <?php $job_posts = $job_query->posts; ?>
+                            <section class="c-section-box">
+                                <h2 class="c-heading-level3 -center">関連求人一覧</h2>
+                                <div class="c-section-box__content">
+                                    <div class="p-three-slider js-three-slider">
+                                        <?php foreach ($job_posts as $post): ?>
+                                            <div class="p-three-slider__slide">
+                                                <?php get_template_part(
+                                                    'templates/_include/_parts/_media-box7',
+                                                    null,
+                                                    array(
+                                                        'post' => $post,
+                                                    ),
+                                                ); ?>
+                                            </div>
+                                        <?php endforeach; ?>
+                                    </div>
+                                </div>
+                            </section>
+                        <?php endif; ?>
+                    <?php endif; ?>
+                    <?php wp_reset_postdata(); ?>
+                </div><!-- /.l-content-column__main -->
+
+                <div class="l-content-column__bottom">
+
+                    <nav class="p-article-navigation-wrap">
+                        <div class="p-article-navigation">
+                            <div class="p-article-navigation__article -prev">
+                                <?php $media_previous_post = get_previous_post(true, null, 'tax_media_category'); ?>
+                                <?php if ($media_previous_post): ?>
+                                    <?php $media_previous = new Media($media_previous_post); ?>
+                                    <a href="<?php echo $media_previous->url(); ?>"
+                                        target="<?php echo $media_previous->is_target_blank() ? '_blank' : '_self'; ?>">
+                                        <span>前の記事</span>
+                                        <strong><?php echo $media_previous->title(); ?></strong>
+                                    </a>
+                                <?php endif; ?>
+                            </div>
+                            <div class="p-article-navigation__list">
+                                <a href="<?php echo '/media/category/' . $media_category_term->slug; ?>">カテゴリ一覧</a>
+                            </div>
+                            <div class="p-article-navigation__article -next">
+                                <?php $media_next_post = get_next_post(true, null, 'tax_media_category',); ?>
+                                <?php if ($media_next_post): ?>
+                                    <?php $media_next = new Media($media_next_post); ?>
+                                    <a href="<?php echo $media_next->url(); ?>"
+                                        target="<?php echo $media_next->is_target_blank() ? '_blank' : '_self'; ?>">
+                                        <span>次の記事</span>
+                                        <strong><?php echo $media_next->title(); ?></strong>
+                                    </a>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                    </nav>
+
+                </div><!-- /.l-content-column__bottom -->
+
+            </div><!-- /.l-content-column -->
+
+            <?php
+            get_template_part(
+                'templates/_include/_parts/_bottom-navigation-media',
+                null,
+                array(
+                    'category' => 'media',
+                    'navBottom' => 'true'
+                )
+            )
+            ?>
+        </section>
+        <?php
+        // slugごとのURLマッピング
+        $slug_url_map = array(
+            'software'   => 'https://willtec.work/jobs/search/result/software02/?occupation=software08%2Csoftware03%2Csoftware04%2Csoftware01%2Csoftware06%2Csoftware05',
+            'office'   => 'https://willtec.work/jobs/search/result/office09/?occupation=office07%2Coffice05%2Coffice08%2Coffice03%2Coffice10%2Coffice06',
+            'development'    => 'https://willtec.work/jobs/search/result/development03/?occupation=development08%2Cdevelopment01%2Cdevelopment04%2Cdevelopment02%2Cdevelopment18%2Cdevelopment12%2Cdevelopment11%2Cdevelopment05%2Cdevelopment07%2Cdevelopment09%2Cdevelopment13%2Cdevelopment10%2Cdevelopment15%2Cdevelopment17',
+            'manufacturing'     => 'https://willtec.work/jobs/search/result/manufacturing01/?occupation=manufacturing02%2Cmanufacturing11%2Cmanufacturing03%2Cmanufacturing08%2Cmanufacturing04%2Cmanufacturing09%2Cmanufacturing20%2Cmanufacturing13%2Cmanufacturing18%2Cmanufacturing06%2Cmanufacturing05%2Cmanufacturing12%2Cmanufacturing07%2Cmanufacturing19%2Cmanufacturing10%2Cmanufacturing21',
+            'equipment' => 'https://willtec.work/jobs/search/result/equipment07/?occupation=equipment09%2Cequipment05%2Cequipment08%2Cequipment11',
+        );
+
+        // デフォルトURL
+        $default_url = home_url('jobs/search');
+
+        // 最初にマッチしたslugのURLと名前を使う
+        $occupation_url = $default_url;
+        $occupation_name = '';
+        if ($occupation_terms && !is_wp_error($occupation_terms)) {
+            // タームIDで昇順ソート
+            usort($occupation_terms, function ($a, $b) {
+                return $a->term_id - $b->term_id;
+            });
+            foreach ($occupation_terms as $term) {
+                if (isset($slug_url_map[$term->slug])) {
+                    $occupation_url = $slug_url_map[$term->slug];
+                    $occupation_name = $term->name;
+                    break;
+                }
             }
         }
-    }
-    ?>
-    <div class="un_fixedBtns js_fixedBtns">
-        <a class="un_fixedBtns_btn un_fixedBtns_btn__mail<?php echo $occupation_name ? '' : ' un_fixedBtns_btn__min' ?>" href="<?php echo esc_url(home_url('contact')) ?>">
-            <span class="un_fixedBtns_txt">お仕事の相談をする</span>
-        </a>
-        <a class="un_fixedBtns_btn un_fixedBtns_btn__search<?php echo $occupation_name ? '' : ' un_fixedBtns_btn__min' ?>" href="<?php echo esc_url($occupation_url); ?>">
-            <span class="un_fixedBtns_txt">
-                <?php if ($occupation_name): ?>
-                    <?php echo esc_html($occupation_name); ?><br>
-                    のお仕事を見る
-                <?php else: ?>
-                    お仕事を探す
-                <?php endif; ?>
-            </span>
-        </a>
-    </div>
-    <!-- /.un_fixedBtn -->
-</main>
+        ?>
+        <div class="un_fixedBtns js_fixedBtns">
+            <a class="un_fixedBtns_btn un_fixedBtns_btn__mail<?php echo $occupation_name ? '' : ' un_fixedBtns_btn__min' ?>" href="<?php echo esc_url(home_url('contact')) ?>">
+                <span class="un_fixedBtns_txt">お仕事の相談をする</span>
+            </a>
+            <a class="un_fixedBtns_btn un_fixedBtns_btn__search<?php echo $occupation_name ? '' : ' un_fixedBtns_btn__min' ?>" href="<?php echo esc_url($occupation_url); ?>">
+                <span class="un_fixedBtns_txt">
+                    <?php if ($occupation_name): ?>
+                        <?php echo esc_html($occupation_name); ?><br>
+                        のお仕事を見る
+                    <?php else: ?>
+                        お仕事を探す
+                    <?php endif; ?>
+                </span>
+            </a>
+        </div>
+        <!-- /.un_fixedBtn -->
+    </main>
 
-<?php
-get_template_part('templates/_include/_footer');
-?>
+    <?php
+    get_template_part('templates/_include/_footer');
+    ?>
 </body>
+
 </html>
