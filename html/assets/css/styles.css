@@ -12267,6 +12267,14 @@ small {
     .un_fixedBtns .un_fixedBtns_btn.un_fixedBtns_btn__search {
         background-color: #00428A;
     }
+
+    .un_fixedBtns .un_fixedBtns_btn.un_fixedBtns_btn__line {
+        background-color: #06C755;
+    }
+
+    .un_fixedBtns .un_fixedBtns_btn.un_fixedBtns_btn__line .un_fixedBtns_txt {
+        padding-left: 0;
+    }
     
     .un_fixedBtns .un_fixedBtns_txt {
         position: relative;

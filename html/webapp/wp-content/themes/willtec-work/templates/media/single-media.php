@@ -280,9 +280,6 @@ $search_occupation_terms = get_terms(
         }
         ?>
         <div class="un_fixedBtns js_fixedBtns">
-            <a class="un_fixedBtns_btn un_fixedBtns_btn__mail<?php echo $occupation_name ? '' : ' un_fixedBtns_btn__min' ?>" href="<?php echo esc_url(home_url('contact')) ?>">
-                <span class="un_fixedBtns_txt">お仕事の相談をする</span>
-            </a>
             <a class="un_fixedBtns_btn un_fixedBtns_btn__search<?php echo $occupation_name ? '' : ' un_fixedBtns_btn__min' ?>" href="<?php echo esc_url($occupation_url); ?>">
                 <span class="un_fixedBtns_txt">
                     <?php if ($occupation_name): ?>
@@ -292,6 +289,9 @@ $search_occupation_terms = get_terms(
                         お仕事を探す
                     <?php endif; ?>
                 </span>
+            </a>
+            <a class="un_fixedBtns_btn un_fixedBtns_btn__line<?php echo $occupation_name ? '' : ' un_fixedBtns_btn__min' ?>" href="https://lin.ee/e7On7Cy">
+                <span class="un_fixedBtns_txt">LINEお友達登録</span>
             </a>
         </div>
         <!-- /.un_fixedBtn -->
