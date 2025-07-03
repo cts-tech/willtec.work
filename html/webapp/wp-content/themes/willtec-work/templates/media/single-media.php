@@ -259,12 +259,22 @@ $search_occupation_terms = get_terms(
             'equipment' => 'https://willtec.work/jobs/search/result/equipment07/?occupation=equipment09%2Cequipment05%2Cequipment08%2Cequipment11',
         );
 
+        // slugごとの表示名マッピング
+        $slug_label_map = array(
+            'software'      => 'ITエンジニア',
+            'office'        => 'バックオフィス',
+            'development'   => '機械・電気電子エンジニア',
+            'manufacturing' => '製造・工場',
+            'equipment'     => '物流・設備管理',
+        );
+
         // デフォルトURL
         $default_url = home_url('jobs/search');
 
         // 最初にマッチしたslugのURLと名前を使う
         $occupation_url = $default_url;
-        $occupation_name = '';
+        $occupation_label = '';
+
         if ($occupation_terms && !is_wp_error($occupation_terms)) {
             // タームIDで昇順ソート
             usort($occupation_terms, function ($a, $b) {
@@ -273,24 +283,24 @@ $search_occupation_terms = get_terms(
             foreach ($occupation_terms as $term) {
                 if (isset($slug_url_map[$term->slug])) {
                     $occupation_url = $slug_url_map[$term->slug];
-                    $occupation_name = $term->name;
+                    $occupation_label = $slug_label_map[$term->slug] ?? $term->slug;
                     break;
                 }
             }
         }
         ?>
         <div class="un_fixedBtns js_fixedBtns">
-            <a class="un_fixedBtns_btn un_fixedBtns_btn__search<?php echo $occupation_name ? '' : ' un_fixedBtns_btn__min' ?>" href="<?php echo esc_url($occupation_url); ?>">
+            <a class="un_fixedBtns_btn un_fixedBtns_btn__search<?php echo $occupation_label ? '' : ' un_fixedBtns_btn__min' ?>" href="<?php echo esc_url($occupation_url); ?>">
                 <span class="un_fixedBtns_txt">
-                    <?php if ($occupation_name): ?>
-                        <?php echo esc_html($occupation_name); ?><br>
+                    <?php if ($occupation_label): ?>
+                        <?php echo esc_html($occupation_label); ?><br>
                         のお仕事を見る
                     <?php else: ?>
                         お仕事を探す
                     <?php endif; ?>
                 </span>
             </a>
-            <a class="un_fixedBtns_btn un_fixedBtns_btn__line<?php echo $occupation_name ? '' : ' un_fixedBtns_btn__min' ?>" href="https://liff.line.me/2007150838-ZEVKkOnk?liff_id=2007150838-ZEVKkOnk&icd=3403_incoming_detection_675">
+            <a class="un_fixedBtns_btn un_fixedBtns_btn__line<?php echo $occupation_label ? '' : ' un_fixedBtns_btn__min' ?>" href="https://liff.line.me/2007150838-ZEVKkOnk?liff_id=2007150838-ZEVKkOnk&icd=3403_incoming_detection_675">
                 <span class="un_fixedBtns_txt">LINEお友達登録</span>
             </a>
         </div>
@@ -333,8 +343,8 @@ $search_occupation_terms = get_terms(
                             </p>
                             <div class="un_modalMedia_pc_btn">
                                 <a href="<?php echo esc_url($occupation_url); ?>">
-                                    <?php if ($occupation_name): ?>
-                                        <?php echo esc_html($occupation_name); ?>の<br>
+                                    <?php if ($occupation_label): ?>
+                                        <?php echo esc_html($occupation_label); ?>の<br>
                                         お仕事を見る
                                     <?php else: ?>
                                         お仕事を探す
