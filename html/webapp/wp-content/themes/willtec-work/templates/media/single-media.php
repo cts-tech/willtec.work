@@ -290,7 +290,7 @@ $search_occupation_terms = get_terms(
                     <?php endif; ?>
                 </span>
             </a>
-            <a class="un_fixedBtns_btn un_fixedBtns_btn__line<?php echo $occupation_name ? '' : ' un_fixedBtns_btn__min' ?>" href="https://lin.ee/e7On7Cy">
+            <a class="un_fixedBtns_btn un_fixedBtns_btn__line<?php echo $occupation_name ? '' : ' un_fixedBtns_btn__min' ?>" href="https://liff.line.me/2007150838-ZEVKkOnk?liff_id=2007150838-ZEVKkOnk&icd=3403_incoming_detection_675">
                 <span class="un_fixedBtns_txt">LINEお友達登録</span>
             </a>
         </div>
