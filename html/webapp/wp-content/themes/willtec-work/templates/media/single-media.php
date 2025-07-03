@@ -295,6 +295,63 @@ $search_occupation_terms = get_terms(
             </a>
         </div>
         <!-- /.un_fixedBtn -->
+
+        <!-- モーダル本体 -->
+        <div class="un_modalMedia micromodal-slide" id="cta-modal-media" aria-hidden="true">
+            <div class="un_modalMedia_overlay" tabindex="-1" data-micromodal-close>
+                <div class="un_modalMedia_container" role="dialog" aria-modal="true" aria-labelledby="modal-1-title">
+                    <div class="un_modalMedia_sp">
+                        <a href="https://liff.line.me/2007150838-ZEVKkOnk?liff_id=2007150838-ZEVKkOnk&icd=3403_incoming_detection_675" class="un_modalMedia_sp_cont">
+                            <button class="un_modalMedia_close" aria-label="閉じる" data-micromodal-close></button>
+                            <div class="un_modalMedia_sp_header">
+                                <img src="/assets/img/media/icon-line.png" alt="LINEアイコン">
+                            </div>
+                            <!-- /.un_modalMedia_sp_header -->
+                            <div class="un_modalMedia_sp_body">
+                                <p class="un_modalMedia_sp_txt">
+                                    友だち募集中！オススメ求人や採用関連の最新情報をスマホにお届け！
+                                </p>
+                                <span class="un_modalMedia_sp_btn">LINE公式アカウント</span>
+                            </div>
+                            <!-- /.un_modalMedia_sp_body -->
+                        </a>
+                    </div>
+                    <!-- /.un_modalMedia_sp -->
+
+                    <div class="un_modalMedia_pc">
+                        <button class="un_modalMedia_close" aria-label="閉じる" data-micromodal-close></button>
+                        <div class="un_modalMedia_pc_header">
+                            <p class="un_modalMedia_pc_ttl">
+                                WILL+
+                            </p>
+                        </div>
+                        <!-- /.un_modalMedia_pc_header -->
+                        <div class="un_modalMedia_pc_body">
+                            <p class="un_modalMedia_pc_txt">
+                                あなたのキャリアにプラスを<br>
+                                求人サイト WILL+（ウイルタス）
+                            </p>
+                            <div class="un_modalMedia_pc_btn">
+                                <a href="<?php echo esc_url($occupation_url); ?>">
+                                    <?php if ($occupation_name): ?>
+                                        <?php echo esc_html($occupation_name); ?>の<br>
+                                        お仕事を見る
+                                    <?php else: ?>
+                                        お仕事を探す
+                                    <?php endif; ?>
+                                </a>
+                            </div>
+                            <!-- /.un_modalMedia_pc_btn -->
+                        </div>
+                        <!-- /.un_modalMedia_pc_body -->
+                    </div>
+                    <!-- /.un_modalMedia_pc -->
+                </div>
+                <!-- /.un_modalMedia_container -->
+            </div>
+            <!-- /.un_modalMedia_overlay -->
+        </div>
+        <!-- /.un_modalMedia -->
     </main>
 
     <?php

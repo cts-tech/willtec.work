@@ -1370,4 +1370,29 @@ $(function () {
 
     $(window).on('scroll resize', toggleFixedBtns);
     toggleFixedBtns(); // 初回実行
+
+    // cta-modal-media表示用
+    let modalShown = false;
+    function showMyModal() {
+      if (!modalShown) {
+        MicroModal.show('cta-modal-media', {
+          disableScroll: true,
+            awaitCloseAnimation: true
+        });
+        modalShown = true;
+      }
+    }
+  
+    // 50%以上スクロールで発火
+    $(window).on('scroll', function() {
+      if (modalShown) return;
+      const scrollTop = $(window).scrollTop();
+      const docHeight = $(document).height() - $(window).height();
+      if (docHeight > 0 && scrollTop / docHeight >= 0.5) {
+        showMyModal();
+      }
+    });
+  
+    // 20秒後に発火
+    setTimeout(showMyModal, 20000);
 });
