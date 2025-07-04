@@ -139,7 +139,7 @@ if ($occupation_terms && !is_wp_error($occupation_terms)) {
 
     <main>
 
-        <section class="l-content-wrap">
+        <section class="l-content-wrap l-content-wrap__media">
 
 
             <?php if (in_array($media_category_term->slug, ['howto', 'worker', 'talk'])): ?>
@@ -225,15 +225,46 @@ if ($occupation_terms && !is_wp_error($occupation_terms)) {
                     <?php endif; ?>
                     <?php wp_reset_postdata(); ?>
 
-                    <?php get_template_part(
-                        'templates/_include/_side-job-search-column',
-                        null,
-                        array(
-                            'category' => '',
-                            'occupation_slugs' => array_column($search_occupation_terms, 'slug'),
-                            'area_slugs' => array_column($search_area_terms, 'slug'),
-                        ),
-                    ); ?>
+                    <!-- <div class="p-side-area js-side-media-fixed"> -->
+                    <div class="p-side-area js-side-media-fixed">
+                        <div class="un_sideMediaCta">
+                            <div class="un_sideMediaCta_header">
+                                <p class="un_sideMediaCta_ttl">
+                                    WILL+
+                                </p>
+                            </div>
+                            <!-- /.un_sideMediaCta_header -->
+                            <div class="un_sideMediaCta_body">
+                                <p class="un_sideMediaCta_txt">
+                                    あなたのキャリアにプラスを<br>
+                                    求人サイト WILL+（ウイルタス）
+                                </p>
+                                <div class="un_sideMediaCta_btn">
+                                    <a href="<?php echo esc_url($occupation_url); ?>">
+                                        <?php if ($occupation_label): ?>
+                                            <?php echo esc_html($occupation_label); ?>の<br>
+                                            お仕事を見る
+                                        <?php else: ?>
+                                            お仕事を探す
+                                        <?php endif; ?>
+                                    </a>
+                                </div>
+                                <!-- /.un_sideMediaCta_btn -->
+                            </div>
+                            <!-- /.un_sideMediaCta_body -->
+                        </div>
+                        <!-- /.un_sideMediaCta -->
+
+                        <?php get_template_part(
+                            'templates/_include/_side-job-search-column',
+                            null,
+                            array(
+                                'category' => '',
+                                'occupation_slugs' => array_column($search_occupation_terms, 'slug'),
+                                'area_slugs' => array_column($search_area_terms, 'slug'),
+                            ),
+                        ); ?>
+                    </div><!-- /.p-side-area -->
                 </div><!-- /.l-content-column__side -->
 
                 <div class="l-content-column__main">

@@ -126,98 +126,96 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-<div class="p-side-area js-side-fixed">
-    <form action="/jobs/search/result/" method="post" class="js-result-count-load">
+<form action="/jobs/search/result/" method="post" class="js-result-count-load">
 
-        <section class="p-job-search-box -pc-layout">
-            <h2 class="p-job-search-box__heading <?php echo $category; ?>">現在の検索条件</h2>
-            <div class="p-job-search-box__number">
-                <p class="c-result-number">条件に合うお仕事<span><span
-                            class="js-result-count-load-label">000</span>件</span></p>
-            </div>
-        </section><!-- /.p-job-search-box -->
-
-        <div class="p-job-search-box">
-            <div class="p-job-search-box__sp-top">
-                <p class="c-result-number -sp-mini">検索条件に<br>合うお仕事<span><span class="js-result-count-load-label">389</span>件</span>
-                </p>
-                <button type="button"
-                    class="c-basic-btn -sp-search-toggle p-job-search-box__sp-top-btn js-ac-btn js-ac-devicels-only"
-                    aria-controls="side-job-search" aria-expanded="false" aria-label="開く">
-                    検索条件を変更
-                </button>
-            </div>
-
-            <div class="p-job-search-box__content" id="side-job-search">
-                <div class="p-job-search-box__row">
-                    <div class="p-job-search-content">
-                        <div class="p-job-search-content__label">
-                            <span class="p-job-search-content__label-head">職種</span>
-                            <?php if ($category == 'keeplist'): ?>
-                                <span class="p-job-search-content__label-text is-hide js-modal-select-side-labels"
-                                    data-modal-category-area="modal-1"></span>
-                            <?php else: ?>
-                                <span class="p-job-search-content__label-text js-modal-select-side-labels"
-                                    data-modal-category-area="modal-1"><?php echo implode(' / ', array_column($initial_occupation_terms, 'name')); ?></span>
-                            <?php endif; ?>
-                        </div>
-                        <div class="p-job-search-content__btn">
-                            <button type="button" class="c-select-btn js-select-modal-open" data-modal-id="modal-1"
-                                aria-label="職種を選択する">選択
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="p-job-search-box__row">
-                    <div class="p-job-search-content">
-                        <div class="p-job-search-content__label">
-                            <span class="p-job-search-content__label-head">勤務地</span>
-                            <?php if ($category == 'keeplist'): ?>
-                                <span class="p-job-search-content__label-text is-hide js-modal-select-side-labels"
-                                    data-modal-category-area="modal-2"></span>
-                            <?php else: ?>
-                                <span class="p-job-search-content__label-text js-modal-select-side-labels"
-                                    data-modal-category-area="modal-2"><?php echo implode(' / ', array_column($initial_area_terms, 'name')); ?></span>
-                            <?php endif; ?>
-                        </div>
-                        <div class="p-job-search-content__btn">
-                            <button type="button" class="c-select-btn js-select-modal-open" data-modal-id="modal-2"
-                                aria-label="勤務地を選択する">選択
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="p-job-search-box__btn">
-                    <button type="submit" class="c-basic-btn -job-search -sp-mini">指定した条件で検索</button>
-                    <?php if ($category == ''): ?>
-                        <button type="reset" class="c-clear-btn -sp-mini js-job-search-clear">条件をクリア</button>
-                    <?php endif; ?>
-                </div>
-            </div>
-
-        </div><!-- /.p-job-search-box -->
-
-        <!-- モーダルエリア -->
-        <div class="p-select-modal-wrap">
-            <div class="c-overlay -modal"></div>
-
-            <?php get_template_part(
-                'templates/_include/_parts/_modal-1',
-                null,
-                array(
-                    'initial_occupation_slugs' => array_column($initial_occupation_terms, 'slug'),
-                )
-            ); ?>
-            <?php get_template_part(
-                'templates/_include/_parts/_modal-2',
-                null,
-                array(
-                    'initial_area_slugs' => array_column($initial_area_terms, 'slug'),
-                )
-            ); ?>
+    <section class="p-job-search-box -pc-layout">
+        <h2 class="p-job-search-box__heading <?php echo $category; ?>">現在の検索条件</h2>
+        <div class="p-job-search-box__number">
+            <p class="c-result-number">条件に合うお仕事<span><span
+                        class="js-result-count-load-label">000</span>件</span></p>
         </div>
-        <!-- /モーダルエリア -->
-    </form>
-</div><!-- /.p-side-area -->
+    </section><!-- /.p-job-search-box -->
+
+    <div class="p-job-search-box">
+        <div class="p-job-search-box__sp-top">
+            <p class="c-result-number -sp-mini">検索条件に<br>合うお仕事<span><span class="js-result-count-load-label">389</span>件</span>
+            </p>
+            <button type="button"
+                class="c-basic-btn -sp-search-toggle p-job-search-box__sp-top-btn js-ac-btn js-ac-devicels-only"
+                aria-controls="side-job-search" aria-expanded="false" aria-label="開く">
+                検索条件を変更
+            </button>
+        </div>
+
+        <div class="p-job-search-box__content">
+            <div class="p-job-search-box__row">
+                <div class="p-job-search-content">
+                    <div class="p-job-search-content__label">
+                        <span class="p-job-search-content__label-head">職種</span>
+                        <?php if ($category == 'keeplist'): ?>
+                            <span class="p-job-search-content__label-text is-hide js-modal-select-side-labels"
+                                data-modal-category-area="modal-1"></span>
+                        <?php else: ?>
+                            <span class="p-job-search-content__label-text js-modal-select-side-labels"
+                                data-modal-category-area="modal-1"><?php echo implode(' / ', array_column($initial_occupation_terms, 'name')); ?></span>
+                        <?php endif; ?>
+                    </div>
+                    <div class="p-job-search-content__btn">
+                        <button type="button" class="c-select-btn js-select-modal-open" data-modal-id="modal-1"
+                            aria-label="職種を選択する">選択
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-job-search-box__row">
+                <div class="p-job-search-content">
+                    <div class="p-job-search-content__label">
+                        <span class="p-job-search-content__label-head">勤務地</span>
+                        <?php if ($category == 'keeplist'): ?>
+                            <span class="p-job-search-content__label-text is-hide js-modal-select-side-labels"
+                                data-modal-category-area="modal-2"></span>
+                        <?php else: ?>
+                            <span class="p-job-search-content__label-text js-modal-select-side-labels"
+                                data-modal-category-area="modal-2"><?php echo implode(' / ', array_column($initial_area_terms, 'name')); ?></span>
+                        <?php endif; ?>
+                    </div>
+                    <div class="p-job-search-content__btn">
+                        <button type="button" class="c-select-btn js-select-modal-open" data-modal-id="modal-2"
+                            aria-label="勤務地を選択する">選択
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-job-search-box__btn">
+                <button type="submit" class="c-basic-btn -job-search -sp-mini">指定した条件で検索</button>
+                <?php if ($category == ''): ?>
+                    <button type="reset" class="c-clear-btn -sp-mini js-job-search-clear">条件をクリア</button>
+                <?php endif; ?>
+            </div>
+        </div>
+
+    </div><!-- /.p-job-search-box -->
+
+    <!-- モーダルエリア -->
+    <div class="p-select-modal-wrap">
+        <div class="c-overlay -modal"></div>
+
+        <?php get_template_part(
+            'templates/_include/_parts/_modal-1',
+            null,
+            array(
+                'initial_occupation_slugs' => array_column($initial_occupation_terms, 'slug'),
+            )
+        ); ?>
+        <?php get_template_part(
+            'templates/_include/_parts/_modal-2',
+            null,
+            array(
+                'initial_area_slugs' => array_column($initial_area_terms, 'slug'),
+            )
+        ); ?>
+    </div>
+    <!-- /モーダルエリア -->
+</form>

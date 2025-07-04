@@ -675,11 +675,7 @@
          * フッターが画面内にあるかどうか
          * @type {boolean}
          */
-        let extraMargin = 0;
-        if (side.previousElementSibling) {
-          extraMargin = side.previousElementSibling.offsetHeight;
-        }
-        const footerIsInView = 0 < footerBounding.bottom && footerBounding.top < window.innerHeight + footerTopMargin + extraMargin;
+        const footerIsInView = 0 < footerBounding.bottom && footerBounding.top < window.innerHeight + footerTopMargin;
 
         if (footerIsInView) {
           side.classList.add('is-fixed');
@@ -690,7 +686,7 @@
            */
           const footerFixedTop = window.innerHeight - footerBounding.top;
 
-          side.style.bottom = `${footerFixedTop + footerTopMargin + extraMargin}px`;
+          side.style.bottom = `${footerFixedTop + footerTopMargin}px`;
 
           return;
         }
