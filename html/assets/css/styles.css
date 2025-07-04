@@ -12493,7 +12493,7 @@ small {
         color: #fff;
         font-size: 1.6rem;
         padding: 10px 56px;
-        border-radius: 4px;
+        border-radius: 8px;
         font-weight: bold;
         display: inline-block;
         text-decoration: none
@@ -12607,7 +12607,7 @@ small {
     color: #fff;
     font-size: 1.4rem;
     padding: 10px;
-    border-radius: 4px;
+    border-radius: 8px;
     font-weight: bold;
     display: inline-block;
     text-decoration: none
