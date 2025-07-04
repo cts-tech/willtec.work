@@ -31,6 +31,48 @@ $search_occupation_terms = get_terms(
         'slug' => array_merge($search_params, $search_occupation),
     ),
 );
+
+// 現在の記事に紐づく tax_media_occupation タクソノミーのタームを取得
+$occupation_terms = get_the_terms($post->ID, 'tax_media_occupation');
+
+// slugごとのURLマッピング
+$slug_url_map = array(
+    'software'   => 'https://willtec.work/jobs/search/result/software02/?occupation=software08%2Csoftware03%2Csoftware04%2Csoftware01%2Csoftware06%2Csoftware05',
+    'office'   => 'https://willtec.work/jobs/search/result/office09/?occupation=office07%2Coffice05%2Coffice08%2Coffice03%2Coffice10%2Coffice06',
+    'development'    => 'https://willtec.work/jobs/search/result/development03/?occupation=development08%2Cdevelopment01%2Cdevelopment04%2Cdevelopment02%2Cdevelopment18%2Cdevelopment12%2Cdevelopment11%2Cdevelopment05%2Cdevelopment07%2Cdevelopment09%2Cdevelopment13%2Cdevelopment10%2Cdevelopment15%2Cdevelopment17',
+    'manufacturing'     => 'https://willtec.work/jobs/search/result/manufacturing01/?occupation=manufacturing02%2Cmanufacturing11%2Cmanufacturing03%2Cmanufacturing08%2Cmanufacturing04%2Cmanufacturing09%2Cmanufacturing20%2Cmanufacturing13%2Cmanufacturing18%2Cmanufacturing06%2Cmanufacturing05%2Cmanufacturing12%2Cmanufacturing07%2Cmanufacturing19%2Cmanufacturing10%2Cmanufacturing21',
+    'equipment' => 'https://willtec.work/jobs/search/result/equipment07/?occupation=equipment09%2Cequipment05%2Cequipment08%2Cequipment11',
+);
+
+// slugごとの表示名マッピング
+$slug_label_map = array(
+    'software'      => 'ITエンジニア',
+    'office'        => 'バックオフィス',
+    'development'   => '機械・電気電子エンジニア',
+    'manufacturing' => '製造・工場',
+    'equipment'     => '物流・設備管理',
+);
+
+// デフォルトURL
+$default_url = home_url('jobs/search');
+
+// 最初にマッチしたslugのURLと名前を使う
+$occupation_url = $default_url;
+$occupation_label = '';
+
+if ($occupation_terms && !is_wp_error($occupation_terms)) {
+    // タームIDで昇順ソート
+    usort($occupation_terms, function ($a, $b) {
+        return $a->term_id - $b->term_id;
+    });
+    foreach ($occupation_terms as $term) {
+        if (isset($slug_url_map[$term->slug])) {
+            $occupation_url = $slug_url_map[$term->slug];
+            $occupation_label = $slug_label_map[$term->slug] ?? $term->slug;
+            break;
+        }
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="ja">
@@ -109,6 +151,34 @@ $search_occupation_terms = get_terms(
 
             <div class="l-content-column -right-side-bottom">
                 <div class="l-content-column__side">
+                    <div class="un_sideMediaCta">
+                        <div class="un_sideMediaCta_header">
+                            <p class="un_sideMediaCta_ttl">
+                                WILL+
+                            </p>
+                        </div>
+                        <!-- /.un_sideMediaCta_header -->
+                        <div class="un_sideMediaCta_body">
+                            <p class="un_sideMediaCta_txt">
+                                あなたのキャリアにプラスを<br>
+                                求人サイト WILL+（ウイルタス）
+                            </p>
+                            <div class="un_sideMediaCta_btn">
+                                <a href="<?php echo esc_url($occupation_url); ?>">
+                                    <?php if ($occupation_label): ?>
+                                        <?php echo esc_html($occupation_label); ?>の<br>
+                                        お仕事を見る
+                                    <?php else: ?>
+                                        お仕事を探す
+                                    <?php endif; ?>
+                                </a>
+                            </div>
+                            <!-- /.un_sideMediaCta_btn -->
+                        </div>
+                        <!-- /.un_sideMediaCta_body -->
+                    </div>
+                    <!-- /.un_sideMediaCta -->
+
                     <?php get_template_part('templates/_include/_side-column'); ?>
                     <?php wp_reset_query(); ?>
 
@@ -149,9 +219,6 @@ $search_occupation_terms = get_terms(
                     </div>
 
                     <?php
-                    // 現在の記事に紐づく tax_media_occupation タクソノミーのタームを取得
-                    $occupation_terms = get_the_terms($post->ID, 'tax_media_occupation');
-
                     // tax_job_occupationのスラッグ配列を作成
                     $occupation_slugs = array();
                     if ($occupation_terms && !is_wp_error($occupation_terms)) {
@@ -249,46 +316,7 @@ $search_occupation_terms = get_terms(
             )
             ?>
         </section>
-        <?php
-        // slugごとのURLマッピング
-        $slug_url_map = array(
-            'software'   => 'https://willtec.work/jobs/search/result/software02/?occupation=software08%2Csoftware03%2Csoftware04%2Csoftware01%2Csoftware06%2Csoftware05',
-            'office'   => 'https://willtec.work/jobs/search/result/office09/?occupation=office07%2Coffice05%2Coffice08%2Coffice03%2Coffice10%2Coffice06',
-            'development'    => 'https://willtec.work/jobs/search/result/development03/?occupation=development08%2Cdevelopment01%2Cdevelopment04%2Cdevelopment02%2Cdevelopment18%2Cdevelopment12%2Cdevelopment11%2Cdevelopment05%2Cdevelopment07%2Cdevelopment09%2Cdevelopment13%2Cdevelopment10%2Cdevelopment15%2Cdevelopment17',
-            'manufacturing'     => 'https://willtec.work/jobs/search/result/manufacturing01/?occupation=manufacturing02%2Cmanufacturing11%2Cmanufacturing03%2Cmanufacturing08%2Cmanufacturing04%2Cmanufacturing09%2Cmanufacturing20%2Cmanufacturing13%2Cmanufacturing18%2Cmanufacturing06%2Cmanufacturing05%2Cmanufacturing12%2Cmanufacturing07%2Cmanufacturing19%2Cmanufacturing10%2Cmanufacturing21',
-            'equipment' => 'https://willtec.work/jobs/search/result/equipment07/?occupation=equipment09%2Cequipment05%2Cequipment08%2Cequipment11',
-        );
 
-        // slugごとの表示名マッピング
-        $slug_label_map = array(
-            'software'      => 'ITエンジニア',
-            'office'        => 'バックオフィス',
-            'development'   => '機械・電気電子エンジニア',
-            'manufacturing' => '製造・工場',
-            'equipment'     => '物流・設備管理',
-        );
-
-        // デフォルトURL
-        $default_url = home_url('jobs/search');
-
-        // 最初にマッチしたslugのURLと名前を使う
-        $occupation_url = $default_url;
-        $occupation_label = '';
-
-        if ($occupation_terms && !is_wp_error($occupation_terms)) {
-            // タームIDで昇順ソート
-            usort($occupation_terms, function ($a, $b) {
-                return $a->term_id - $b->term_id;
-            });
-            foreach ($occupation_terms as $term) {
-                if (isset($slug_url_map[$term->slug])) {
-                    $occupation_url = $slug_url_map[$term->slug];
-                    $occupation_label = $slug_label_map[$term->slug] ?? $term->slug;
-                    break;
-                }
-            }
-        }
-        ?>
         <div class="un_fixedBtns js_fixedBtns">
             <a class="un_fixedBtns_btn un_fixedBtns_btn__search<?php echo $occupation_label ? '' : ' un_fixedBtns_btn__min' ?>" href="<?php echo esc_url($occupation_url); ?>">
                 <span class="un_fixedBtns_txt">
