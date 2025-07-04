@@ -12436,7 +12436,7 @@ small {
     transform: translate(-50%, -50%) rotate(45deg);
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1101px) {
     .un_modalMedia_sp {
         display: none;
     }
@@ -12446,7 +12446,7 @@ small {
     display: none;
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1101px) {
     .un_modalMedia_pc {
         display: block;
         background-color: #E0E3EC;
@@ -12613,7 +12613,7 @@ small {
     text-decoration: none
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1101px) {
     .un_sideMediaCta {
         margin-bottom: 8px;
         margin-right: 0;
@@ -12675,7 +12675,7 @@ small {
     text-align: left;
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1101px) {
     .un_sideMediaCard .un_sideMediaCard_ttl {
         font-size: 1.8rem;
     }
