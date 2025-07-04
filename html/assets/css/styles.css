@@ -12634,3 +12634,53 @@ small {
     }
     
 }
+
+.un_sideMediaCardWrapper {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.un_sideMediaCard {
+    display: block;
+    width: 100%;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    background-color: #fff;
+}
+
+.un_sideMediaCard .un_sideMediaCard_cont {
+    padding: 16px 8px;
+}
+
+.un_sideMediaCard .un_sideMediaCard_ttl {
+    font-size: 1.2rem;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.un_sideMediaCard .un_sideMediaCard_table {
+    margin-top: 10px;
+}
+
+.un_sideMediaCard .un_sideMediaCard_table th,
+.un_sideMediaCard .un_sideMediaCard_table td {
+    padding: 4px 0;
+    font-size: 1.2rem;
+}
+
+.un_sideMediaCard .un_sideMediaCard_table th {
+    width: 64px;
+    text-align: left;
+}
+
+@media (min-width: 1200px) {
+    .un_sideMediaCard .un_sideMediaCard_ttl {
+        font-size: 1.8rem;
+    }
+
+    .un_sideMediaCard .un_sideMediaCard_cont {
+        padding: 24px;
+    }
+}

@@ -35,6 +35,17 @@ $search_occupation_terms = get_terms(
 // 現在の記事に紐づく tax_media_occupation タクソノミーのタームを取得
 $occupation_terms = get_the_terms($post->ID, 'tax_media_occupation');
 
+// tax_job_occupationのスラッグ配列を作成
+$occupation_slugs = array();
+if ($occupation_terms && !is_wp_error($occupation_terms)) {
+    foreach ($occupation_terms as $term) {
+        $occupation_slugs[] = $term->slug;
+    }
+}
+
+// cpt_job投稿タイプからtax_job_occupationタクソノミーのスラッグで絞り込み、最大10件取得
+$job_posts = array();
+
 // slugごとのURLマッピング
 $slug_url_map = array(
     'software'   => 'https://willtec.work/jobs/search/result/software02/?occupation=software08%2Csoftware03%2Csoftware04%2Csoftware01%2Csoftware06%2Csoftware05',
@@ -182,6 +193,38 @@ if ($occupation_terms && !is_wp_error($occupation_terms)) {
                     <?php get_template_part('templates/_include/_side-column'); ?>
                     <?php wp_reset_query(); ?>
 
+                    <?php if (!empty($occupation_slugs)) : ?>
+                        <?php
+                        $job_query = new WP_Query(array(
+                            'post_type' => 'cpt_job',
+                            'posts_per_page' => 10,
+                            'tax_query' => array(
+                                array(
+                                    'taxonomy' => 'tax_job_occupation',
+                                    'field'    => 'slug',
+                                    'terms'    => $occupation_slugs,
+                                ),
+                            ),
+                        ));
+                        ?>
+                        <?php if ($job_query->have_posts()) : ?>
+                            <?php $job_posts = $job_query->posts; ?>
+                            <div class="un_sideMediaCardWrapper">
+                                <?php foreach ($job_posts as $post): ?>
+                                    <?php get_template_part(
+                                        'templates/_include/_parts/_media-box8',
+                                        null,
+                                        array(
+                                            'post' => $post,
+                                        ),
+                                    ); ?>
+                                <?php endforeach; ?>
+                            </div>
+                            <!-- /.un_sideMediaCardWrapper -->
+                        <?php endif; ?>
+                    <?php endif; ?>
+                    <?php wp_reset_postdata(); ?>
+
                     <?php get_template_part(
                         'templates/_include/_side-job-search-column',
                         null,
@@ -218,18 +261,6 @@ if ($occupation_terms && !is_wp_error($occupation_terms)) {
                         <a href="/jobs/referral" class="c-basic-btn -arrow-r -w480">エントリー</a>
                     </div>
 
-                    <?php
-                    // tax_job_occupationのスラッグ配列を作成
-                    $occupation_slugs = array();
-                    if ($occupation_terms && !is_wp_error($occupation_terms)) {
-                        foreach ($occupation_terms as $term) {
-                            $occupation_slugs[] = $term->slug;
-                        }
-                    }
-
-                    // cpt_job投稿タイプからtax_job_occupationタクソノミーのスラッグで絞り込み、最大10件取得
-                    $job_posts = array();
-                    ?>
                     <?php if (!empty($occupation_slugs)) : ?>
                         <?php
                         $job_query = new WP_Query(array(
