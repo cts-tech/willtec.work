@@ -391,7 +391,7 @@ if ($occupation_terms && !is_wp_error($occupation_terms)) {
                 </span>
             </a>
             <a class="un_fixedBtns_btn un_fixedBtns_btn__line<?php echo $occupation_label ? '' : ' un_fixedBtns_btn__min' ?>" href="https://liff.line.me/2007150838-ZEVKkOnk?liff_id=2007150838-ZEVKkOnk&icd=3403_incoming_detection_675">
-                <span class="un_fixedBtns_txt">LINEお友達登録</span>
+                <span class="un_fixedBtns_txt">LINEお友だち登録</span>
             </a>
         </div>
         <!-- /.un_fixedBtn -->
@@ -409,9 +409,10 @@ if ($occupation_terms && !is_wp_error($occupation_terms)) {
                             <!-- /.un_modalMedia_sp_header -->
                             <div class="un_modalMedia_sp_body">
                                 <p class="un_modalMedia_sp_txt">
-                                    友だち募集中！オススメ求人や採用関連の最新情報をスマホにお届け！
+                                    友だち募集中！<br>
+                                    オススメ求人情報をお届けします！
                                 </p>
-                                <span class="un_modalMedia_sp_btn">LINE公式アカウント</span>
+                                <span class="un_modalMedia_sp_btn">お友だち登録をする</span>
                             </div>
                             <!-- /.un_modalMedia_sp_body -->
                         </a>

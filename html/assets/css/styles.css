@@ -12238,7 +12238,7 @@ small {
     display: none;
 }
 
-@media screen and (max-width: 1100px) {
+@media screen and (max-width: 576px) {
     .un_fixedBtns {
         display: flex;
         position: fixed;
@@ -12436,7 +12436,7 @@ small {
     transform: translate(-50%, -50%) rotate(45deg);
 }
 
-@media (min-width: 1101px) {
+@media (min-width: 577px) {
     .un_modalMedia_sp {
         display: none;
     }
@@ -12446,7 +12446,7 @@ small {
     display: none;
 }
 
-@media (min-width: 1101px) {
+@media (min-width: 577px) {
     .un_modalMedia_pc {
         display: block;
         background-color: #E0E3EC;
