@@ -1017,7 +1017,7 @@
   function topSlideShow() {
     $('.js-top-slideshow').slick({
       fade: true,
-      autoplaySpeed: 8000,
+      autoplaySpeed: 3000,
       autoplay: true
     });
   }
