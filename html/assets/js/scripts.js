@@ -1333,7 +1333,13 @@
   });
 }(jQuery));
 
-$(function () {
+
+/*
+-----------------------------
+ - cts techチーム 追加
+-----------------------------
+*/
+(function($) {
     const deviceLS = window.matchMedia('(max-width: 1100px)');
     
     var $fixedBtns = $('.js_fixedBtns');
@@ -1391,4 +1397,4 @@ $(function () {
   
     // 20秒後に発火
     setTimeout(showMyModal, 20000);
-});
+}(jQuery));
